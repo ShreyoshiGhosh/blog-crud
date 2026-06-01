@@ -152,89 +152,158 @@ Assignment/
 ├── API COLLECTION/
 │   └── assignment_posts.postman_collection.json
 └── .gitignore
-## Email Verification and Password Reset: Future-Ready Architecture
 
-This project includes the backend structure required for email verification and password reset, even though live email sending is not enabled yet.
+```
 
----
 
 ## ✉️ Email Verification & Password Reset Readiness
 
-This project includes the backend structure required for email verification and password reset, even though live email sending is not enabled yet.
+<p align="center">
+  <strong>
+    The backend has been prepared for Email Verification and Password Reset workflows, although live email delivery is not currently enabled.
+  </strong>
+</p>
 
-### 🛠️ What has already been implemented
-The codebase already contains:
-* **Database Fields:** Pre-configured fields for verification and reset tokens.
-* **Schema Definitions:** Strict payload structures for forgot/reset password requests.
-* **CRUD Helper Functions:** Data access methods for storing, looking up, and clearing active tokens.
-* **Email Helper:** Fully built module engineered for **Resend** integration.
-* **Configurable Frontend URL:** Environment variable routing for verification links.
+### ✅ What's Already Implemented
 
-### 🛑 Why it is not active yet
-The only missing piece is a **verified sender domain**. 
+- Database fields for verification and reset tokens
+- Request schemas for forgot-password and reset-password flows
+- Token generation, lookup, and cleanup utilities
+- Frontend URL configuration for email links
+- Email service module prepared for Resend integration
+- Infrastructure required for verification and recovery workflows
 
-The email helper is fully prepared to send verification emails through Resend, but the `from` address must use a live, verified domain. The current placeholder value in use is:
+### ⚠️ Why It's Not Active Yet
+
+- Email providers require a verified sender domain
+- The project currently uses a placeholder sender address
+- Without a verified domain, outgoing emails cannot be delivered
 
 ```python
 "from": "Your App <no-reply@yourdomain.com>"
+```
 
-## How to Use the Postman API Collection
+### 🚀 Activation Requirements
 
-A Postman collection is included so the reviewer can test the APIs directly without having to manually create each request.
+1. Verify a custom domain with Resend
+2. Configure the Resend API key
+3. Replace the placeholder sender address
 
-# 📦 API Collections
+> No additional database changes, schema updates, or business logic modifications are required.
 
-This directory contains the Postman collections required to test the Blog API application.
+### 📌 Current Status
 
-## 📋 Collections Overview
+<table width="100%">
+<tr>
+<th align="left">Component</th>
+<th align="center">Status</th>
+</tr>
 
-| Collection | Purpose |
-|------------|---------|
-| **Assignment Auth Collection** | JWT-based authentication APIs (Register, Login, Token Validation) |
-| **Assignment Post Collection** | CRUD operations for blog posts |
-| **Assignment Admin Collection** | Admin-only CRUD and management APIs |
+<tr>
+<td>Email Verification Infrastructure</td>
+<td align="center">✅ Ready</td>
+</tr>
+
+<tr>
+<td>Password Reset Infrastructure</td>
+<td align="center">✅ Ready</td>
+</tr>
+
+<tr>
+<td>Database & Schema Support</td>
+<td align="center">✅ Ready</td>
+</tr>
+
+<tr>
+<td>Token Management Logic</td>
+<td align="center">✅ Ready</td>
+</tr>
+
+<tr>
+<td>Resend Integration Layer</td>
+<td align="center">✅ Ready</td>
+</tr>
+
+<tr>
+<td>Verified Sender Domain</td>
+<td align="center">⏳ Pending</td>
+</tr>
+
+<tr>
+<td>Live Email Delivery</td>
+<td align="center">⏳ Pending</td>
+</tr>
+
+</table>
 
 ---
 
-## 🚀 Getting Started
 
-### 1. Import Collections
-Open **Postman** → **Import** → Select the collection JSON files from this folder.
+## 📦 API Collections
 
-### 2. Run the Backend
+<p align="center">
+  <strong>Ready-to-use Postman collections are included for quick API testing and evaluation.</strong>
+</p>
 
-```bash
-uvicorn app.main:app --reload
-```
+<br>
 
-Default URL:
+<table width="100%">
+<tr>
+<th width="35%">Collection File</th>
+<th>Purpose</th>
+</tr>
 
-```text
-http://localhost:8000
-```
+<tr>
+<td>🔐 <strong>assignment</strong></td>
+<td>Authentication APIs including User Registration, Login, JWT Generation and Token Validation.</td>
+</tr>
 
-### 3. Authenticate
+<tr>
+<td>📝 <strong>assignment posts</strong></td>
+<td>CRUD operations for blog posts including creation, retrieval, updates and deletion.</td>
+</tr>
 
-1. Open **Assignment Auth Collection**
-2. Execute the Login endpoint
-3. Copy the returned JWT access token
+<tr>
+<td>👑 <strong>admin</strong></td>
+<td>Admin-only CRUD operations and privileged management endpoints.</td>
+</tr>
 
-### 4. Authorize Requests
+</table>
 
-For protected endpoints:
+<br>
 
-- Go to the **Authorization** tab
-- Select **Bearer Token**
-- Paste the JWT token
+### 🚀 Using the Collections
+
+1. Open **Postman**
+2. Click **Import**
+3. Select the collection files from the `API COLLECTION` directory
+4. Start the backend server
+5. Use the collections in the recommended order below
+
+### 🔄 Recommended Testing Workflow
+
+<p align="center">
+
+<strong>
+Register User
+&nbsp; → &nbsp;
+Login User
+&nbsp; → &nbsp;
+Copy JWT Token
+&nbsp; → &nbsp;
+Test Post APIs
+&nbsp; → &nbsp;
+Test Admin APIs
+</strong>
+
+</p>
+
+
+
+> **Note:** Both the Post and Admin collections contain protected endpoints and require a valid JWT token. Administrative endpoints additionally require a user account with admin privileges.
+
+<p align="center">
+  <em>Import, authenticate, and begin testing immediately.</em>
+</p>
 
 ---
-
-## 🔄 Recommended Testing Flow
-
-```text
-Register → Login → Test Post APIs → Test Admin APIs
-```
-
----
-
-> **Note:** Post and Admin endpoints require a valid JWT token. Admin routes additionally require admin privileges.
