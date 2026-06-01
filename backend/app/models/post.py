@@ -1,5 +1,6 @@
 import uuid
 
+from pydantic import BaseModel
 from sqlalchemy import Column, String, Text, Boolean, Integer, DateTime, ForeignKey, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -27,3 +28,4 @@ class Post(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     author = relationship("User")
+    

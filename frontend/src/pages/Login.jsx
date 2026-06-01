@@ -19,7 +19,7 @@ export default function Login() {
 
     try {
       await api.post("/auth/login", form);
-      navigate("/dashboard");
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setError(err?.response?.data?.detail || "Login failed");
     } finally {
