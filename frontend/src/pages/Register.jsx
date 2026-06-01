@@ -15,6 +15,12 @@ export default function Register() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+
+    if (form.password.length < 10) {
+      setError("Password must be at least 10 characters.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -34,65 +40,66 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen grid place-items-center px-4">
-      <div className="w-full max-w-md rounded-3xl bg-white/80 backdrop-blur border border-slate-200 shadow-2xl p-8">
+    <div className="min-h-screen grid place-items-center px-4 bg-slate-950 text-slate-100">
+      <div className="w-full max-w-md rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 p-8">
         <div className="mb-8">
-          <p className="text-sm font-semibold text-violet-600 uppercase tracking-wider">
+          <p className="text-sm font-semibold text-cyan-300 uppercase tracking-wider">
             Create account
           </p>
-          <h1 className="text-3xl font-bold text-slate-900 mt-2">
+          <h1 className="text-3xl font-bold text-white mt-2">
             Sign up in seconds
           </h1>
-          <p className="text-slate-500 mt-2">
+          <p className="text-slate-400 mt-2">
             Your account will be created and logged in automatically.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Name</label>
+            <label className="block text-sm font-medium mb-1 text-slate-200">Name</label>
             <input
               name="name"
               type="text"
               value={form.name}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full rounded-xl border border-white/10 bg-slate-900/70 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
               placeholder="Test User"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
+            <label className="block text-sm font-medium mb-1 text-slate-200">Email</label>
             <input
               name="email"
               type="email"
               value={form.email}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full rounded-xl border border-white/10 bg-slate-900/70 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
               placeholder="test@example.com"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Password</label>
+            <label className="block text-sm font-medium mb-1 text-slate-200">Password</label>
             <input
               name="password"
               type="password"
               value={form.password}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-violet-500"
+              minLength={10}
+              className="w-full rounded-xl border border-white/10 bg-slate-900/70 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
               placeholder="Minimum 10 characters"
               required
             />
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Minimum 10 characters.
             </p>
           </div>
 
           {error ? (
-            <div className="rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm">
+            <div className="rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 px-4 py-3 text-sm">
               {error}
             </div>
           ) : null}
@@ -100,15 +107,15 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-slate-900 text-white py-3 font-semibold hover:bg-slate-800 disabled:opacity-60"
+            className="w-full rounded-xl bg-cyan-400 text-slate-950 py-3 font-semibold hover:bg-cyan-300 disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
 
-        <p className="text-sm text-slate-600 mt-6">
+        <p className="text-sm text-slate-400 mt-6">
           Already have an account?{" "}
-          <Link to="/login" className="text-violet-600 font-semibold">
+          <Link to="/login" className="text-cyan-300 font-semibold">
             Login
           </Link>
         </p>

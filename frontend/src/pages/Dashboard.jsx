@@ -149,12 +149,12 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen grid place-items-center px-4">
-        <div className="bg-white rounded-3xl shadow-xl p-8 border border-slate-200">
-          <p className="text-red-600 font-semibold">{error}</p>
+      <div className="min-h-screen grid place-items-center px-4 bg-slate-950 text-slate-100">
+        <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 p-8">
+          <p className="text-red-300 font-semibold">{error}</p>
           <button
             onClick={() => navigate("/login", { replace: true })}
-            className="mt-4 rounded-xl bg-slate-900 text-white px-4 py-2"
+            className="mt-4 rounded-xl bg-white text-slate-950 px-4 py-2 font-semibold"
           >
             Go to login
           </button>
@@ -165,74 +165,74 @@ export default function Dashboard() {
 
   if (loadingUser || !user) {
     return (
-      <div className="min-h-screen grid place-items-center text-slate-600">
+      <div className="min-h-screen grid place-items-center bg-slate-950 text-slate-300">
         Loading dashboard...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen px-4 py-8">
+    <div className="min-h-screen px-4 py-8 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.16),_transparent_34%),radial-gradient(circle_at_80%_20%,_rgba(168,85,247,0.12),_transparent_28%),linear-gradient(180deg,_#020617_0%,_#0f172a_100%)] text-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
+            <p className="text-sm font-semibold text-cyan-300 uppercase tracking-[0.2em]">
               Dashboard
             </p>
-            <h1 className="text-4xl font-bold text-slate-900 mt-2">
+            <h1 className="text-4xl font-bold text-white mt-2">
               Welcome, {user.name}
             </h1>
-            <p className="text-slate-600 mt-2">
+            <p className="text-slate-400 mt-2">
               Manage your blog posts from one place.
             </p>
           </div>
 
           <button
             onClick={handleLogout}
-            className="rounded-xl bg-slate-900 text-white px-5 py-3 font-semibold hover:bg-slate-800"
+            className="rounded-xl bg-white text-slate-950 px-5 py-3 font-semibold hover:bg-slate-200"
           >
             Logout
           </button>
         </div>
 
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
-          <div className="rounded-3xl bg-white border border-slate-200 shadow-lg p-6">
-            <h2 className="text-2xl font-bold mb-4">
+          <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30 p-6">
+            <h2 className="text-2xl font-bold mb-4 text-white">
               {editingPostId ? "Edit Post" : "Create Post"}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1">Title</label>
+                <label className="block text-sm font-medium mb-1 text-slate-200">Title</label>
                 <input
                   name="title"
                   type="text"
                   value={form.title}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
                   placeholder="Post title"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1">Summary</label>
+                <label className="block text-sm font-medium mb-1 text-slate-200">Summary</label>
                 <textarea
                   name="summary"
                   value={form.summary}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 min-h-24"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400 min-h-24"
                   placeholder="Short summary"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1">Content</label>
+                <label className="block text-sm font-medium mb-1 text-slate-200">Content</label>
                 <textarea
                   name="content"
                   value={form.content}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 min-h-40"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400 min-h-40"
                   placeholder="Write your post content here..."
                   required
                 />
@@ -240,7 +240,7 @@ export default function Dashboard() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1">
+                  <label className="block text-sm font-medium mb-1 text-slate-200">
                     Cover Image URL
                   </label>
                   <input
@@ -248,13 +248,13 @@ export default function Dashboard() {
                     type="text"
                     value={form.cover_image_url}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
                     placeholder="https://..."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">
+                  <label className="block text-sm font-medium mb-1 text-slate-200">
                     Category
                   </label>
                   <input
@@ -262,7 +262,7 @@ export default function Dashboard() {
                     type="text"
                     value={form.category}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
                     placeholder="General"
                   />
                 </div>
@@ -270,7 +270,7 @@ export default function Dashboard() {
 
               <div className="grid md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1">
+                  <label className="block text-sm font-medium mb-1 text-slate-200">
                     Read Time
                   </label>
                   <input
@@ -279,19 +279,19 @@ export default function Dashboard() {
                     min="1"
                     value={form.read_time_minutes}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">
+                  <label className="block text-sm font-medium mb-1 text-slate-200">
                     Status
                   </label>
                   <select
                     name="status"
                     value={form.status}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 outline-none text-white focus:ring-2 focus:ring-cyan-400"
                   >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
@@ -299,13 +299,13 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-end">
-                  <label className="flex items-center gap-2 text-sm font-medium">
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-200">
                     <input
                       name="featured"
                       type="checkbox"
                       checked={form.featured}
                       onChange={handleChange}
-                      className="h-4 w-4"
+                      className="h-4 w-4 accent-cyan-400"
                     />
                     Featured
                   </label>
@@ -313,7 +313,7 @@ export default function Dashboard() {
               </div>
 
               {actionError ? (
-                <div className="rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm">
+                <div className="rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 px-4 py-3 text-sm">
                   {actionError}
                 </div>
               ) : null}
@@ -322,7 +322,7 @@ export default function Dashboard() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-slate-900 text-white px-5 py-3 font-semibold hover:bg-slate-800 disabled:opacity-60"
+                  className="rounded-xl bg-cyan-400 text-slate-950 px-5 py-3 font-semibold hover:bg-cyan-300 disabled:opacity-60"
                 >
                   {saving
                     ? "Saving..."
@@ -335,7 +335,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="rounded-xl border border-slate-300 px-5 py-3 font-semibold hover:bg-slate-50"
+                    className="rounded-xl border border-white/10 px-5 py-3 font-semibold text-white hover:bg-white/5"
                   >
                     Cancel
                   </button>
@@ -345,35 +345,35 @@ export default function Dashboard() {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg p-6">
-              <h2 className="text-2xl font-bold mb-3">Account</h2>
-              <div className="space-y-2 text-white/90">
+            <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30 p-6">
+              <h2 className="text-2xl font-bold mb-3 text-white">Account</h2>
+              <div className="space-y-2 text-slate-300">
                 <p>
-                  <span className="font-semibold">Email:</span> {user.email}
+                  <span className="font-semibold text-white">Email:</span> {user.email}
                 </p>
                 <p>
-                  <span className="font-semibold">Role:</span> {user.role}
+                  <span className="font-semibold text-white">Role:</span> {user.role}
                 </p>
                 <p>
-                  <span className="font-semibold">Verified:</span>{" "}
+                  <span className="font-semibold text-white">Verified:</span>{" "}
                   {String(user.is_email_verified)}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-3xl bg-white border border-slate-200 shadow-lg p-6">
+            <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30 p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-bold">Your Posts</h2>
+                <h2 className="text-2xl font-bold text-white">Your Posts</h2>
                 <button
                   onClick={refreshPosts}
-                  className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                  className="text-sm font-semibold text-cyan-300 hover:text-cyan-200"
                 >
                   Refresh
                 </button>
               </div>
 
               {loadingPosts ? (
-                <p className="text-slate-600">Loading posts...</p>
+                <p className="text-slate-400">Loading posts...</p>
               ) : posts.length === 0 ? (
                 <p className="text-slate-500">No posts found yet.</p>
               ) : (
@@ -381,31 +381,31 @@ export default function Dashboard() {
                   {posts.map((post) => (
                     <div
                       key={post.id}
-                      className="rounded-2xl border border-slate-200 p-4 hover:shadow-md transition-shadow"
+                      className="rounded-2xl border border-white/10 bg-slate-950/50 p-4 hover:border-cyan-400/20 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-lg font-bold text-slate-900">
+                            <h3 className="text-lg font-bold text-white">
                               {post.title}
                             </h3>
                             <span
-                              className={`text-xs px-2 py-1 rounded-full font-semibold ${
+                              className={`text-xs px-2 py-1 rounded-full font-semibold border ${
                                 post.status === "published"
-                                  ? "bg-emerald-100 text-emerald-700"
-                                  : "bg-amber-100 text-amber-700"
+                                  ? "bg-emerald-400/10 text-emerald-300 border-emerald-400/20"
+                                  : "bg-amber-400/10 text-amber-300 border-amber-400/20"
                               }`}
                             >
                               {post.status}
                             </span>
                             {post.featured ? (
-                              <span className="text-xs px-2 py-1 rounded-full font-semibold bg-blue-100 text-blue-700">
+                              <span className="text-xs px-2 py-1 rounded-full font-semibold bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
                                 featured
                               </span>
                             ) : null}
                           </div>
 
-                          <p className="text-slate-600 mt-2">
+                          <p className="text-slate-400 mt-2">
                             {post.summary || post.content}
                           </p>
 
@@ -420,13 +420,13 @@ export default function Dashboard() {
                           <div className="flex gap-2 shrink-0">
                             <button
                               onClick={() => startEdit(post)}
-                              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50"
+                              className="rounded-xl border border-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/5"
                             >
                               Edit
                             </button>
                             <button
                               onClick={() => handleDelete(post.id)}
-                              className="rounded-xl bg-red-600 text-white px-3 py-2 text-sm font-semibold hover:bg-red-500"
+                              className="rounded-xl bg-red-500 text-white px-3 py-2 text-sm font-semibold hover:bg-red-400"
                             >
                               Delete
                             </button>

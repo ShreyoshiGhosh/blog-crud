@@ -1,13 +1,33 @@
+from datetime import datetime, timedelta, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from jose import JWTError
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.dependencies import get_db
+from app.core.email import send_verification_email
 from app.core.hashing import verify_password
 from app.core.token import create_access_token, create_refresh_token, decode_token
-from app.crud.user import create_user, get_user_by_email, get_user_by_id
-from app.schemas.user import UserCreate, UserLogin, UserResponse
-
+from app.crud.user import (
+    create_user,
+    get_user_by_email,
+    get_user_by_id,
+    get_user_by_reset_token,
+    set_reset_password_token,
+    reset_user_password,
+    set_email_verification_token,
+    verify_user_email,
+)
+from app.schemas.user import (
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
+    UserCreate,
+    UserLogin,
+    UserResponse,
+    VerifyEmailRequest,
+)
+from app.core.token import generate_random_token
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
 
@@ -35,17 +55,18 @@ def set_auth_cookies(response: Response, access_token: str, refresh_token: str):
 
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
-def register(payload: UserCreate, response: Response, db: Session = Depends(get_db)):
+async def register(payload: UserCreate, response: Response, db: Session = Depends(get_db)):
     existing_user = get_user_by_email(db, payload.email)
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Email already registered",
         )
+
     if len(payload.password.encode("utf-8")) > 72:
         raise HTTPException(
-        status_code=status.HTTP_400_BAD_REQUEST,
-        detail="Password is too long. Please keep it within 72 bytes.",
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password is too long. Please keep it within 72 bytes.",
         )
 
     user = create_user(
@@ -55,6 +76,13 @@ def register(payload: UserCreate, response: Response, db: Session = Depends(get_
         password=payload.password,
         role="user",
     )
+
+    verify_token = generate_random_token()
+    expires_at = datetime.now(timezone.utc) + timedelta(hours=24)
+    set_email_verification_token(db, user, verify_token, expires_at)
+
+    verify_url = f"{settings.FRONTEND_URL}/verify-email?token={verify_token}"
+    await send_verification_email(user.email, verify_url)
 
     token_data = {
         "sub": str(user.id),
@@ -67,14 +95,39 @@ def register(payload: UserCreate, response: Response, db: Session = Depends(get_
     set_auth_cookies(response, access_token, refresh_token)
 
     return {
-        "message": "Registration successful",
+        "message": "Registration successful. Please verify your email.",
         "user": {
             "id": str(user.id),
             "name": user.name,
             "email": user.email,
             "role": user.role,
+            "is_email_verified": user.is_email_verified,
         },
     }
+@router.post("/verify-email")
+def verify_email(payload: VerifyEmailRequest, db: Session = Depends(get_db)):
+    from app.models.user import User
+
+    user = db.query(User).filter(User.email_verification_token == payload.token).first()
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired verification token",
+        )
+
+    if (
+        not user.email_verification_token_expires_at
+        or user.email_verification_token_expires_at < datetime.now(timezone.utc)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired verification token",
+        )
+
+    verify_user_email(db, user)
+
+    return {"message": "Email verified successfully"}
 
 
 @router.post("/login")
@@ -85,6 +138,11 @@ def login(payload: UserLogin, response: Response, db: Session = Depends(get_db))
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid credentials",
+        )
+    if not user.is_email_verified:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Email not verified",
         )
 
     token_data = {

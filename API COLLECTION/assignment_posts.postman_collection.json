@@ -1,0 +1,51 @@
+{
+  "info": {
+    "_postman_id": "fb56570f-887e-4672-9a43-8c74f3e7e4fd",
+    "name": "assignment_posts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44222744",
+    "_collection_link": "https://go.postman.co/collection/44222744-fb56570f-887e-4672-9a43-8c74f3e7e4fd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New post",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "get_public_post",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "publishing post",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "delete post",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

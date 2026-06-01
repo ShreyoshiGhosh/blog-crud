@@ -1,11 +1,12 @@
 from datetime import datetime
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, constr
 
 
 class UserCreate(BaseModel):
     name: str
     email: EmailStr
-    password: str
+    password: constr(min_length=10) # pyright: ignore[reportInvalidTypeForm]
+
 
 
 class UserLogin(BaseModel):
@@ -36,4 +37,4 @@ class ForgotPasswordRequest(BaseModel):
 
 class ResetPasswordRequest(BaseModel):
     token: str
-    new_password: str
+    new_password: constr(min_length=10) # pyright: ignore[reportInvalidTypeForm]

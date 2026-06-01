@@ -98,12 +98,12 @@ export default function Admin() {
 
   if (error) {
     return (
-      <div className="min-h-screen grid place-items-center px-4">
-        <div className="bg-white rounded-3xl shadow-xl p-8 border border-slate-200">
-          <p className="text-red-600 font-semibold">{error}</p>
+      <div className="min-h-screen grid place-items-center px-4 bg-slate-950 text-slate-100">
+        <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 p-8">
+          <p className="text-red-300 font-semibold">{error}</p>
           <button
             onClick={() => navigate("/login", { replace: true })}
-            className="mt-4 rounded-xl bg-slate-900 text-white px-4 py-2"
+            className="mt-4 rounded-xl bg-white text-slate-950 px-4 py-2 font-semibold"
           >
             Go to login
           </button>
@@ -114,49 +114,49 @@ export default function Admin() {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen grid place-items-center text-slate-600">
+      <div className="min-h-screen grid place-items-center bg-slate-950 text-slate-300">
         Loading admin dashboard...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen px-4 py-8">
+    <div className="min-h-screen px-4 py-8 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.18),_transparent_35%),linear-gradient(180deg,_#020617_0%,_#0f172a_100%)] text-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <p className="text-sm font-semibold text-violet-600 uppercase tracking-wider">
+            <p className="text-sm font-semibold text-cyan-300 uppercase tracking-[0.2em]">
               Admin Dashboard
             </p>
-            <h1 className="text-4xl font-bold text-slate-900 mt-2">
+            <h1 className="text-4xl font-bold text-white mt-2">
               Welcome, {user.name}
             </h1>
-            <p className="text-slate-600 mt-2">
+            <p className="text-slate-400 mt-2">
               Manage users and all blog posts.
             </p>
           </div>
 
           <button
             onClick={handleLogout}
-            className="rounded-xl bg-slate-900 text-white px-5 py-3 font-semibold hover:bg-slate-800"
+            className="rounded-xl bg-white text-slate-950 px-5 py-3 font-semibold hover:bg-slate-200"
           >
             Logout
           </button>
         </div>
 
         {actionError ? (
-          <div className="mb-6 rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm">
+          <div className="mb-6 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 px-4 py-3 text-sm">
             {actionError}
           </div>
         ) : null}
 
         <div className="grid lg:grid-cols-2 gap-6">
-          <div className="rounded-3xl bg-white border border-slate-200 shadow-lg p-6">
+          <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30 p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-2xl font-bold">All Users</h2>
+              <h2 className="text-2xl font-bold text-white">All Users</h2>
               <button
                 onClick={refreshAll}
-                className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                className="text-sm font-semibold text-cyan-300 hover:text-cyan-200"
               >
                 Refresh
               </button>
@@ -166,15 +166,15 @@ export default function Admin() {
               {users.map((u) => (
                 <div
                   key={u.id}
-                  className="rounded-2xl border border-slate-200 p-4"
+                  className="rounded-2xl border border-white/10 bg-slate-950/50 p-4"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="font-semibold text-slate-900">{u.name}</p>
-                      <p className="text-sm text-slate-600">{u.email}</p>
+                      <p className="font-semibold text-white">{u.name}</p>
+                      <p className="text-sm text-slate-400">{u.email}</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">
+                      <span className="text-xs px-2 py-1 rounded-full bg-cyan-400/15 text-cyan-200 font-semibold border border-cyan-400/20">
                         {u.role}
                       </span>
                       <p className="text-xs text-slate-500 mt-2">
@@ -187,12 +187,12 @@ export default function Admin() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white border border-slate-200 shadow-lg p-6">
+          <div className="rounded-3xl bg-white/8 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30 p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-2xl font-bold">All Posts</h2>
+              <h2 className="text-2xl font-bold text-white">All Posts</h2>
               <button
                 onClick={refreshAll}
-                className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                className="text-sm font-semibold text-cyan-300 hover:text-cyan-200"
               >
                 Refresh
               </button>
@@ -202,12 +202,12 @@ export default function Admin() {
               {posts.map((post) => (
                 <div
                   key={post.id}
-                  className="rounded-2xl border border-slate-200 p-4"
+                  className="rounded-2xl border border-white/10 bg-slate-950/50 p-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="font-semibold text-slate-900">{post.title}</p>
-                      <p className="text-sm text-slate-600 mt-1">
+                      <p className="font-semibold text-white">{post.title}</p>
+                      <p className="text-sm text-slate-400 mt-1">
                         {post.summary || post.content}
                       </p>
                       <div className="mt-3 text-xs text-slate-500 flex flex-wrap gap-3">
@@ -225,13 +225,13 @@ export default function Admin() {
                             post.status === "published" ? "draft" : "published"
                           )
                         }
-                        className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50"
+                        className="rounded-xl border border-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/5"
                       >
                         Toggle Status
                       </button>
                       <button
                         onClick={() => deletePost(post.id)}
-                        className="rounded-xl bg-red-600 text-white px-3 py-2 text-sm font-semibold hover:bg-red-500"
+                        className="rounded-xl bg-red-500 text-white px-3 py-2 text-sm font-semibold hover:bg-red-400"
                       >
                         Delete
                       </button>
