@@ -19,7 +19,13 @@ export default function Login() {
 
     try {
       await api.post("/auth/login", form);
-      navigate("/dashboard", { replace: true });
+      const meRes = await api.get("/auth/me");
+
+      if (meRes.data.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
     } catch (err) {
       setError(err?.response?.data?.detail || "Login failed");
     } finally {

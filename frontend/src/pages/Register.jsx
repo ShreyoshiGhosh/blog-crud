@@ -19,7 +19,13 @@ export default function Register() {
 
     try {
       await api.post("/auth/register", form);
-      navigate("/dashboard");
+      const meRes = await api.get("/auth/me");
+
+      if (meRes.data.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
     } catch (err) {
       setError(err?.response?.data?.detail || "Registration failed");
     } finally {

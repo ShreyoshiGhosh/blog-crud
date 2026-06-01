@@ -35,6 +35,11 @@ export default function Dashboard() {
 
         if (!mounted) return;
 
+        if (meRes.data.role === "admin") {
+          navigate("/admin", { replace: true });
+          return;
+        }
+
         setUser(meRes.data);
         setPosts(postsRes.data);
       } catch {
@@ -52,7 +57,7 @@ export default function Dashboard() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [navigate]);
 
   function handleChange(e) {
     const { name, type, checked, value } = e.target;
